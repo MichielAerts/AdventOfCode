@@ -1,5 +1,6 @@
 package advent2026.day1
 
+import lib.product
 import lib.runPuzzle
 import java.io.File
 
@@ -8,11 +9,13 @@ val file = File("src/main/resources/advent2026/day${day}/input")
 
 class Puzzle(private val input: List<String>) {
     fun runPart1() {
-        println(input)
+        println(input.groupingBy { it.toInt() }.eachCount().entries
+            .sortedByDescending { it.value }.take(3).map { it.key }.product())
     }
 
     fun runPart2() {
-        println(input)
+        println(input.groupingBy { it.toInt() }.eachCount().entries
+            .sortedBy { it.value }.take(3).map { it.key }.product())
     }
 }
 
